@@ -163,7 +163,7 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
     <div>
       <div class="eyebrow">AP Physics 1 · Units 1 to 4</div>
       <h1>Same pullback, same landing spot.</h1>
-      <p class="lede">We launched water balloons with a resistance band held by two people. It was hard to hit the target because every shot came out different. This site uses our launcher to explain kinematics, forces, energy, and momentum. Each unit has a lab you can run yourself.</p>
+      <p class="lede">We launched water balloons with a resistance band held by two people. It was hard to hit the target because every shot came out different. So we built a fixed frame and tested it. This site uses our launcher to explain kinematics, forces, energy, and momentum. Each unit has a lab you can run yourself.</p>
     </div>
     <aside class="proof" aria-label="Our launch data">
       <div class="eyebrow" style="margin:0">From our real launches</div>
@@ -185,12 +185,12 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
     <div class="unit-head">
       <div class="notes">
         <div class="eyebrow">Our modification</div>
-        <h2>A fixed frame with a pullback stop</h2>
+        <h2>A fixed frame with distance markers</h2>
         <p>The problem is how the band is held. Two people hold it at different heights, and they get pulled forward when the band snaps. So the height, direction, and stretch change every shot.</p>
-        <p>Our fix is a 5 ft wooden frame. The band is tied to the tops of two posts, so it is always at the same height and width. Distance markers on the base rails and a small wooden peg set the pullback. The pouch is pulled back to the peg, so every shot from the same marker has the same stretch.</p>
+        <p>Our fix is a 5 ft wooden frame. The band is tied to the tops of two posts, so it is always at the same height and width. Distance markers on the base rails show the pullback. We pull the pouch back to the same marker every shot, so every shot from that marker has the same stretch.</p>
       </div>
       <div class="diagram">
-        <svg viewBox="0 0 540 250" role="img" aria-label="Side view of the wooden frame launcher with a post, brace, base rail, distance markers, peg, and band">
+        <svg viewBox="0 0 540 250" role="img" aria-label="Side view of the wooden frame launcher with a post, brace, base rail, distance markers, and band">
           <line class="gnd" x1="10" y1="212" x2="530" y2="212"/>
           <line class="wood" x1="60" y1="205" x2="470" y2="205"/>
           <line class="wood" x1="400" y1="205" x2="400" y2="62"/>
@@ -201,18 +201,17 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
             <line x1="260" y1="196" x2="260" y2="214"/><line x1="300" y1="196" x2="300" y2="214"/>
             <line x1="455" y1="196" x2="462" y2="226"/><line x1="72" y1="196" x2="65" y2="226"/>
           </g>
-          <rect x="176" y="178" width="8" height="24" fill="var(--blue)"/>
           <line class="band" x1="400" y1="64" x2="196" y2="172"/>
           <circle cx="192" cy="168" r="11" fill="var(--balloon)"/>
           <g class="lead">
             <line x1="400" y1="62" x2="440" y2="40"/><line x1="364" y1="160" x2="440" y2="150"/>
-            <line x1="300" y1="118" x2="270" y2="80"/><line x1="180" y1="178" x2="130" y2="140"/>
+            <line x1="300" y1="118" x2="270" y2="80"/><line x1="186" y1="180" x2="130" y2="140"/>
             <line x1="240" y1="214" x2="240" y2="236"/><line x1="462" y1="226" x2="478" y2="236"/>
           </g>
           <text x="444" y="38">post, 5 ft</text>
           <text x="444" y="154">brace</text>
           <text x="216" y="74">band</text>
-          <text x="40" y="134">peg (pullback stop)</text>
+          <text x="40" y="134">pouch pulled to a marker</text>
           <text x="170" y="247">distance markers on the 8 ft base rail</text>
           <text x="482" y="247">stake</text>
         </svg>
@@ -290,7 +289,7 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
       <div class="notes">
         <div class="eyebrow">Unit 2</div>
         <h2>Forces</h2>
-        <p>The band acts like a spring. The more it is stretched, the harder it pulls. If the pullback x<sub>1</sub> is the same every time, the force on the balloon is the same every time. The peg makes that happen.</p>
+        <p>The band acts like a spring. The more it is stretched, the harder it pulls. If the pullback x<sub>1</sub> is the same every time, the force on the balloon is the same every time. The distance markers make that happen.</p>
         <p>The band also pulls on the frame with the same size force in the opposite direction (Newton's third law). When people held the band, that force pulled their hands around. The braces and stakes push back on the frame, so its net force is zero and it does not move.</p>
       </div>
       <div class="eqs">
@@ -322,7 +321,7 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
             <canvas id="f-graph" class="c-sq" role="img" aria-label="Graph of band force against pullback"></canvas>
           </div>
           <div class="btns" role="group" aria-label="Free body diagram moment">
-            <button type="button" data-fbd="held" aria-pressed="true">Held at the peg</button>
+            <button type="button" data-fbd="held" aria-pressed="true">Held back</button>
             <button type="button" data-fbd="launch" aria-pressed="false">Just released</button>
             <button type="button" data-fbd="flight" aria-pressed="false">In the air</button>
           </div>
@@ -357,7 +356,7 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
         <div class="eyebrow">Unit 3</div>
         <h2>Energy</h2>
         <p>Pulling the band back stores elastic energy. When we let go, that energy turns into kinetic energy. On the way up, some kinetic energy turns into gravitational energy, and on the way down it turns back. The total stays the same the whole time.</p>
-        <p>A fixed pullback means the same stored energy every shot. The same stored energy means the same launch speed. That is the main reason the peg makes the launcher more accurate.</p>
+        <p>A fixed pullback means the same stored energy every shot. The same stored energy means the same launch speed. That is the main reason the distance markers make the launcher more accurate.</p>
       </div>
       <div class="eqs">
         <h3>Equations</h3>
@@ -392,7 +391,7 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
             <div class="tile"><span>launch speed v0 (m/s)</span><b id="e-v0"></b></div>
             <div class="tile"><span>speed now (m/s)</span><b id="e-v"></b></div>
           </div>
-          <p class="note">Model limit: a real band is not a perfect spring. At a 1.8 m pullback this model gives about 38 m/s, but our real launch was about 18 m/s. We will use test data from the frame to pick the k that matches each marker.</p>
+          <p class="note">Model limit: a real band is not a perfect spring. At a 1.8 m pullback this model gives about 38 m/s, but our real launch was about 18 m/s. Try a smaller k to get closer to our real launches.</p>
         </div>
       </div>
       <div class="try">
@@ -468,39 +467,42 @@ footer .wrap{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-bet
       <div class="notes">
         <div class="eyebrow">All four units together</div>
         <h2>Hand-held vs. frame</h2>
-        <p>This lab puts everything together. Each shot gets a pullback, an angle, and a height. Energy sets the launch speed, and kinematics gives the landing spot.</p>
-        <p>For the hand-held launcher, the pullback, angle, and height change a little each shot, like in our trials (heights from 115 to 135 cm). For the frame, they barely change. A shot counts as a hit if it lands within 1 m of the target.</p>
+        <p>This lab shows our real launches. The hand-held shots are the two launches from our first lab that both used a 1.8 m pullback. The frame shots are our three test launches from the 1.40 m marker, aimed at a target 63 m away.</p>
+        <p>The frame shots went more than twice as far, so we compare the spread to how far each launcher shot. A smaller percent means the launches were more consistent.</p>
       </div>
       <div class="eqs">
-        <h3>What changes each shot</h3>
-        <p class="eq wrapok">Hand-held: x<sub>1</sub> ± 8%, θ<sub>0</sub> ± 6°, h 1.15 to 1.35 m</p>
-        <p class="eq wrapok">Frame: x<sub>1</sub> ± 1%, θ<sub>0</sub> ± 1.5°, h fixed at 1.52 m</p>
-        <p class="note">These amounts are our estimates for the model. They are not measured data. Our real tests on the frame will replace them.</p>
+        <h3>Equations</h3>
+        <p class="eq">spread = farthest − shortest</p>
+        <p class="eq">average = sum of distances ÷ number of shots</p>
+        <p class="eq">spread compared to distance = spread ÷ average × 100</p>
+        <p class="eq">distance from target = |landing Δx − 63 m|</p>
       </div>
     </div>
 
     <div class="lab">
-      <div class="lab-title"><span>Lab 5</span><h3>Launch 5 and compare</h3></div>
+      <div class="lab-title"><span>Lab 5</span><h3>Our real launches</h3></div>
       <div class="btns">
-        <button class="go" id="a-hand" type="button">Launch 5 hand-held</button>
-        <button class="go" id="a-frame" type="button">Launch 5 with the frame</button>
+        <button class="go" id="a-hand" type="button">Show hand-held launches</button>
+        <button class="go" id="a-frame" type="button">Show frame launches</button>
         <button id="a-clear" type="button">Clear</button>
       </div>
-      <canvas id="a-c" class="c-strip" role="img" aria-label="Landing spots for hand-held and frame launches compared to the target"></canvas>
+      <canvas id="a-c" class="c-strip" role="img" aria-label="Landing distances of our real hand-held and frame launches, with the 63 m target"></canvas>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Launcher</th><th>Shots</th><th>Hits (within 1 m)</th><th>Spread (farthest − shortest)</th><th>Speed range</th></tr></thead>
+          <thead><tr><th>Launcher</th><th>Pullback</th><th>Landing Δx</th><th>Average</th><th>Spread</th><th>Spread ÷ average</th><th>Avg. distance from target</th></tr></thead>
           <tbody>
-            <tr><td>Hand-held</td><td id="a-h-n">0</td><td id="a-h-hit">0</td><td id="a-h-sp">none yet</td><td id="a-h-v">none yet</td></tr>
-            <tr><td>Frame</td><td id="a-f-n">0</td><td id="a-f-hit">0</td><td id="a-f-sp">none yet</td><td id="a-f-v">none yet</td></tr>
+            <tr><td>Hand-held</td><td>1.8 m</td><td>28.6, 22.3 m</td><td>25.45 m</td><td>6.3 m</td><td>24.8%</td><td>not measured</td></tr>
+            <tr><td>Frame</td><td>1.40 m</td><td>58, 62, 63 m</td><td>61 m</td><td>5 m</td><td>8.2%</td><td>2 m (1 direct hit)</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="note">We also did one frame launch pulled back past the 1.40 m marker to see how far it could go. It landed at 70 m. It is not counted here because it did not use the same pullback.</p>
       <div class="try">
         <h3>Try this</h3>
         <ol>
-          <li>Launch 5 of each. Our success goal is landing within 1 to 2 m of each other. Which launcher meets it?</li>
-          <li>Keep launching until each has 20 shots. Does the spread get bigger or smaller with more shots?</li>
+          <li>The frame's spread in meters (5 m) is close to the hand-held spread (6.3 m). Why is the frame still more consistent?</li>
+          <li>Use ½kx<sub>1</sub>² = ½mv<sub>0</sub>². Why does a fixed pullback give about the same launch speed every shot?</li>
+          <li>Why does the 70 m launch not count toward the frame's spread?</li>
         </ol>
       </div>
     </div>
@@ -677,7 +679,7 @@ const fScene=mk('f-scene',(ctx,w,h)=>{
   const px=ux*(L0+x1), py=1.52+uy*(L0+x1);
   ctx.save(); ctx.setLineDash([3,4]); ctx.strokeStyle=c.muted; ctx.lineWidth=1; line(ctx,X(px),Y(py),X(px),Y(0)); ctx.restore();
   ctx.fillStyle=c.blue; ctx.fillRect(X(px)-3,Y(0)-16,6,16);
-  label(ctx,'peg',X(px),Y(0)+9,c.blue,'center','top');
+  label(ctx,'marker',X(px),Y(0)+9,c.blue,'center','top');
   ctx.strokeStyle=c.balloon; ctx.lineWidth=Math.max(1.5,5-2*x1); line(ctx,X(0),Y(1.52),X(px),Y(py));
   const L=fLen(Fs,s*1.25), wl=fLen(M*G,60);
   arrow(ctx,X(px),Y(py),X(px)-ux*L,Y(py)+uy*L,c.el,3);
@@ -787,37 +789,39 @@ function mUpdate(){
 ['m-x','m-k','m-m'].forEach(id=>$(id).addEventListener('input',mUpdate));
 
 /* ================= LAB 5: ACCURACY ================= */
-const A={hand:[],frame:[]};
-function gauss(){let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
-function shot(kind){
-  const x0=0.82, k=90, th0=40;
-  if(kind==='hand'){const nom=proj(x0*Math.sqrt(k/M),th0,1.25).xf, x=x0*(1+0.08*gauss()), S=proj(x*Math.sqrt(k/M),th0+6*gauss(),1.15+0.2*Math.random()); return {err:S.xf-nom,v:S.v};}
-  const nom=proj(x0*Math.sqrt(k/M),th0,1.52).xf, x=x0*(1+0.01*gauss()), S=proj(x*Math.sqrt(k/M),th0+1.5*gauss(),1.52); return {err:S.xf-nom,v:S.v};
-}
+/* Real data: hand-held = first lab, both 1.8 m pullback. Frame = test day, 1.40 m marker, target 63 m. */
+const REAL={hand:[28.6,22.3],frame:[58,62,63]}, TARGET=63, XMAX=75;
+const A={hand:0,frame:0,timer:{hand:0,frame:0}};       // how many shots of each are showing
 const aC=mk('a-c',(ctx,w,h)=>{
-  const c=theme(), m={l:86,r:16,t:14,b:34}, pw=w-m.l-m.r, ph=h-m.t-m.b, R=12, X=e=>m.l+(Math.max(-R,Math.min(R,e))+R)/(2*R)*pw;
-  ctx.save(); ctx.globalAlpha=.22; ctx.fillStyle=c.good; ctx.fillRect(X(-1),m.t,X(1)-X(-1),ph); ctx.restore();
+  const c=theme(), m={l:122,r:16,t:14,b:34}, pw=w-m.l-m.r, ph=h-m.t-m.b, X=x=>m.l+x/XMAX*pw;
   ctx.lineWidth=1;
-  for(let e=-R;e<=R;e+=2){ctx.strokeStyle=c.grid; line(ctx,X(e),m.t,X(e),m.t+ph); if(e%4===0) label(ctx,(e>0?'+':'')+e,X(e),m.t+ph+6,c.muted,'center','top');}
-  ctx.strokeStyle=c.good; ctx.lineWidth=2; line(ctx,X(0),m.t,X(0),m.t+ph);
-  label(ctx,'distance from the target (m)',m.l+pw,h-3,c.muted,'right','bottom');
-  [['hand','Hand-held',c.bad],['frame','Frame',c.blue]].forEach(([key,name,col],i)=>{
-    const y=m.t+ph*(i?0.72:0.28); ctx.strokeStyle=c.line; ctx.lineWidth=1; line(ctx,m.l,y,m.l+pw,y); label(ctx,name,m.l-10,y,c.ink,'right');
-    A[key].forEach((s,j)=>{ctx.save(); ctx.globalAlpha=.75; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(X(s.err),y+((j%5)-2)*3.2,5,0,7); ctx.fill(); ctx.restore();});
+  for(let x=0;x<=XMAX;x+=5){ctx.strokeStyle=c.grid; line(ctx,X(x),m.t,X(x),m.t+ph); if(x%10===0) label(ctx,x,X(x),m.t+ph+6,c.muted,'center','top');}
+  label(ctx,'landing Δx (m)',m.l+pw,h-3,c.muted,'right','bottom');
+  [['hand','Hand-held',c.bad,'1.8 m pullback'],['frame','Frame',c.blue,'1.40 m pullback']].forEach(([key,name,col,sub],i)=>{
+    const y=m.t+ph*(i?0.68:0.3), pts=REAL[key].slice(0,A[key]);
+    ctx.strokeStyle=c.line; ctx.lineWidth=1; line(ctx,m.l,y,m.l+pw,y);
+    label(ctx,name,m.l-10,y-7,c.ink,'right'); label(ctx,sub,m.l-10,y+8,c.muted,'right');
+    if(key==='frame'){
+      ctx.strokeStyle=c.good; ctx.lineWidth=2; line(ctx,X(TARGET),y+12,X(TARGET),y-26);
+      ctx.fillStyle=c.good; ctx.beginPath(); ctx.moveTo(X(TARGET),y-26); ctx.lineTo(X(TARGET)+11,y-21); ctx.lineTo(X(TARGET),y-16); ctx.fill();
+      label(ctx,'target 63 m',X(TARGET)-6,y-22,c.good,'right');
+    }
+    if(pts.length===REAL[key].length&&pts.length>1){
+      const lo=Math.min(...pts), hi=Math.max(...pts), by=y+14, sp=hi-lo, avg=pts.reduce((a,b)=>a+b,0)/pts.length;
+      ctx.strokeStyle=col; ctx.lineWidth=1.5; line(ctx,X(lo),by,X(hi),by); line(ctx,X(lo),by-4,X(lo),by+4); line(ctx,X(hi),by-4,X(hi),by+4);
+      label(ctx,'spread '+fmt(sp,1)+' m = '+fmt(sp/avg*100,1)+'% of the average',key==='hand'?X(hi)+8:X(lo)-8,by,col,key==='hand'?'left':'right');
+    }
+    pts.forEach(x=>{ctx.save(); ctx.globalAlpha=.85; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(X(x),y,6,0,7); ctx.fill(); ctx.restore();});
   });
 });
-function aUpdate(){
-  [['hand','h'],['frame','f']].forEach(([key,p])=>{
-    const a=A[key], n=a.length; $('a-'+p+'-n').textContent=n; $('a-'+p+'-hit').textContent=n?a.filter(s=>Math.abs(s.err)<=1).length+' of '+n:'0';
-    if(n){const e=a.map(s=>s.err), v=a.map(s=>s.v); $('a-'+p+'-sp').textContent=fmt(Math.max(...e)-Math.min(...e),1)+' m'; $('a-'+p+'-v').textContent=fmt(Math.min(...v),1)+' to '+fmt(Math.max(...v),1)+' m/s';}
-    else{$('a-'+p+'-sp').textContent='none yet'; $('a-'+p+'-v').textContent='none yet';}
-  });
-  aC.draw();
+function aShow(kind){
+  clearInterval(A.timer[kind]); A[kind]=0; aC.draw();
+  if(reduce){A[kind]=REAL[kind].length; aC.draw(); return;}
+  A.timer[kind]=setInterval(()=>{A[kind]++; aC.draw(); if(A[kind]>=REAL[kind].length) clearInterval(A.timer[kind]);},450);
 }
-function aFire(kind){for(let i=0;i<5;i++) A[kind].push(shot(kind)); if(A[kind].length>60) A[kind]=A[kind].slice(-60); aUpdate();}
-$('a-hand').addEventListener('click',()=>aFire('hand'));
-$('a-frame').addEventListener('click',()=>aFire('frame'));
-$('a-clear').addEventListener('click',()=>{A.hand=[]; A.frame=[]; aUpdate();});
+$('a-hand').addEventListener('click',()=>aShow('hand'));
+$('a-frame').addEventListener('click',()=>aShow('frame'));
+$('a-clear').addEventListener('click',()=>{clearInterval(A.timer.hand); clearInterval(A.timer.frame); A.hand=0; A.frame=0; aC.draw();});
 
 /* ================= QUIZ ================= */
 const QUIZ={
@@ -856,8 +860,9 @@ document.querySelectorAll('.quiz').forEach(box=>{
   });
 });
 
-/* ---------- first paint: Lab 5 opens with example shots ---------- */
-kUpdate(); fUpdate(); eUpdate(); mUpdate(); aFire('hand'); aFire('frame');
+/* ---------- first paint: Lab 5 opens with all real shots showing ---------- */
+A.hand=REAL.hand.length; A.frame=REAL.frame.length;
+kUpdate(); fUpdate(); eUpdate(); mUpdate(); aC.draw();
 })();
 </script>
 </body>

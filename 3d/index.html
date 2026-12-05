@@ -116,7 +116,7 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 
   <div class="grp">
     <h2>Set up the shot</h2>
-    <label class="ctl"><span>Peg marker (pullback x<sub>1</sub>)</span> <output id="o-d"></output><input type="range" id="d" min="0.6" max="1.8" step="0.2" value="1.4"></label>
+    <label class="ctl"><span>Pullback distance x<sub>1</sub></span> <output id="o-d"></output><input type="range" id="d" min="0.6" max="1.8" step="0.2" value="1.4"></label>
     <label class="ctl"><span>Release height of the pouch</span> <output id="o-hp"></output><input type="range" id="hp" min="0.1" max="1.0" step="0.05" value="0.45"></label>
     <label class="ctl"><span>Target distance</span> <output id="o-T"></output><input type="range" id="T" min="3" max="40" step="0.5" value="20"></label>
   </div>
@@ -207,7 +207,7 @@ const wood=new THREE.MeshStandardMaterial({color:0xc79a63,roughness:0.85});
 const metal=new THREE.MeshStandardMaterial({color:0x8d96a3,roughness:0.4,metalness:0.6});
 const bandMat=new THREE.MeshStandardMaterial({color:0xe0a22b,roughness:0.6});
 const pouchMat=new THREE.MeshStandardMaterial({color:0x2a2f3a,roughness:0.9});
-const pegMat=new THREE.MeshStandardMaterial({color:0x1d58c7,roughness:0.6});
+const markOnMat=new THREE.MeshStandardMaterial({color:0xe23d68,roughness:0.6});   // the marker you pull back to
 const balloonMat=new THREE.MeshStandardMaterial({color:0xe23d68,roughness:0.25});
 const stripeMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.7});
 
@@ -230,18 +230,17 @@ const gBrace=step('Braces','Diagonal braces keep the posts from bending when the
 const gStake=step('Stakes','Stakes hold the base down so the frame cannot slide, tip, or turn.');
 [[RB+0.12,-1],[RB+0.12,1],[RF-0.12,-1],[RF-0.12,1]].forEach(([x,s])=>rod(gStake,V(x,-0.12,s*(HALF+0.1)),V(x,0.24,s*(HALF+0.05)),0.016,metal));
 const gMarks=step('Distance markers','Distance markers are painted on the rails every 0.2 m, from 0.6 m to 1.8 m.');
+const marks=[];
 for(let i=0;i<7;i++){
   const d=0.6+0.2*i;
-  [-HALF,HALF].forEach(z=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.004,T+0.004),stripeMat); m.position.set(-d,T+0.002,z); gMarks.add(m);});
+  [-HALF,HALF].forEach(z=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.004,T+0.004),stripeMat); m.position.set(-d,T+0.002,z); m.userData.d=d; gMarks.add(m); marks.push(m);});
   const s=textSprite(fmt(d,1),0.1); s.position.set(-d,0.07,HALF+0.17); gMarks.add(s);
 }
 const gBand=step('Band and pouch','The band is tied to the top of each post, so it is always at the same height and width.');
 [-HALF,HALF].forEach(z=>{const h=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.01,8,16),metal); h.position.set(-T/2-0.03,H0-0.04,z); h.rotation.y=Math.PI/2; h.castShadow=true; gBand.add(h);});
 const strands=[-HALF,HALF].map(z=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,1,8),bandMat); m.castShadow=true; gBand.add(m); return {m,a:V(-T/2-0.03,H0-0.04,z)};});
 const pouch=new THREE.Mesh(new THREE.SphereGeometry(0.075,16,12),pouchMat); pouch.scale.set(0.35,0.9,1.1); pouch.castShadow=true; gBand.add(pouch);
-const gPeg=step('Peg and balloon','A peg at the chosen marker is the pullback stop. Pull the pouch back to the peg every time.');
-const pegs=[-HALF,HALF].map(z=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.24,12),pegMat); m.castShadow=true; m.position.set(0,T+0.12,z); gPeg.add(m); return m;});
-const pegLine=rod(gPeg,V(0,T+0.2,-HALF),V(0,T+0.2,HALF),0.004,pegMat);
+const gLoad=step('Balloon','The balloon goes in the pouch. Pull the pouch back to the same distance marker every shot.');
 const balloon=new THREE.Group();
 {const b=new THREE.Mesh(new THREE.SphereGeometry(0.065,24,18),balloonMat); b.scale.set(1,1.12,1); b.castShadow=true; balloon.add(b);
  const k=new THREE.Mesh(new THREE.ConeGeometry(0.014,0.03,10),balloonMat); k.position.y=-0.082; balloon.add(k);}
@@ -284,7 +283,7 @@ function refresh(){
   $('o-d').textContent=fmt(s.d,1)+' m'; $('o-hp').textContent=fmt(s.hp)+' m'; $('o-T').textContent=fmt(+$('T').value,1)+' m';
   $('r-th').textContent=fmt(s.th*180/Math.PI,1)+'°'; $('r-E').textContent=fmt(s.E,1); $('r-v').textContent=fmt(s.v,1);
   $('r-tf').textContent=fmt(s.tf); $('r-xf').textContent=fmt(s.xf,1); $('r-H').textContent=fmt(s.H);
-  pegs.forEach(p=>p.position.x=-s.d); pegLine.position.x=-s.d; target.position.x=+$('T').value;
+  marks.forEach(m=>m.material=Math.abs(m.userData.d-s.d)<0.01?markOnMat:stripeMat); target.position.x=+$('T').value;
 }
 ['d','hp','T'].forEach(id=>$(id).addEventListener('input',()=>{
   if(S.phase!=='idle'){clearShot(); setResult('','No shot yet'); caption('Ready','Press Launch to watch this shot.'); endAuto();}
@@ -303,12 +302,12 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 const TAGS=[
   ['post, 5 ft (1.52 m)',()=>V(0,H0+0.02,-HALF),gPosts],
   ['brace',()=>V(-0.36,0.56,HALF),gBrace],
-  ['base rail, 8 ft (2.4 m)',()=>V(-1.0,T,-HALF),gRails],
+  ['base rail, 8 ft (2.4 m)',()=>V(-0.3,T,-HALF),gRails],
   ['posts 3 ft (0.9 m) apart',()=>V(RF,T,0),gCross],
   ['stake',()=>V(RB+0.12,0.24,HALF+0.05),gStake],
   ['distance markers',()=>V(-1.6,T,HALF),gMarks],
   ['band',()=>V((strands[1].a.x+S.pouch.x)/2,(strands[1].a.y+S.pouch.y)/2,HALF/2),gBand],
-  ['peg (pullback stop)',()=>V(-S.shot.d,T+0.24,-HALF),gPeg]
+  ['pullback marker',()=>V(-S.shot.d,T+0.02,-HALF),gMarks]
 ].map(([text,pos,g])=>{const el=document.createElement('div'); el.className='tag'; el.textContent=text; $('tags').appendChild(el); return {el,pos,g};});
 const tmp=V(0,0,0);
 function updateTags(w,h){
@@ -326,7 +325,7 @@ const TREL=Math.PI/2*Math.sqrt(M/K);                         // real push time f
 function launch(){
   if(S.build>=0) finishBuild();
   clearShot(); refresh(); S.phase='pull'; S.t=0; setResult('','Loading'); $('b-launch').textContent='Launch again';
-  caption('Step 1 · Load','Pull the pouch back to the peg at the '+fmt(S.shot.d,1)+' m marker.');
+  caption('Step 1 · Load','Pull the pouch back to the '+fmt(S.shot.d,1)+' m distance marker.');
   if($('c-follow').checked){controls.enabled=false; goTo(VIEWS.load[0],VIEWS.load[1],false);}
 }
 function land(){
@@ -393,7 +392,7 @@ function stepBuild(dt){
     if(j>i){o.g.visible=false; return;} o.g.visible=true;
     o.g.position.y=j<i?0:(1-ease((S.build-i*STEPT)/0.8))*1.6;
   });
-  balloon.visible=i>=steps.length-1; if(balloon.visible) balloon.position.y+=gPeg.position.y;
+  balloon.visible=i>=steps.length-1; if(balloon.visible) balloon.position.y+=gLoad.position.y;
   caption('Build step '+(i+1)+' of '+steps.length+' · '+steps[i].k,steps[i].cap);
 }
 $('b-launch').addEventListener('click',launch);
